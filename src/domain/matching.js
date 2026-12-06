@@ -1,28 +1,34 @@
-const normalize = (value) => value.trim().toLocaleLowerCase();
+const normalize = (value) => String(value).trim().toLocaleLowerCase();
+const stopWords = new Set([
+  "and", "are", "for", "from", "have", "into", "our", "the", "their",
+  "this", "was", "were", "with", "you", "your",
+]);
 
 export function parseSkills(value) {
-  return [...new Set(value.split(",").map(normalize).filter(Boolean))];
+  return [
+    ...new Set(
+      String(value || "")
+        .split(",")
+        .map(normalize)
+        .filter(Boolean),
+    ),
+  ];
 }
 
 export function rankCompanies(profile, companies) {
   const terms = [
     ...new Set([
-      ...(profile.skills || []),
+      ...(Array.isArray(profile.skills) ? profile.skills : []),
       ...(profile.bio || "")
         .split(/[\s,.;:/]+/)
         .map(normalize)
-        .filter((word) => word.length > 2),
+        .filter((word) => word.length > 2 && !stopWords.has(word)),
     ]),
   ];
   return companies
     .map((company) => {
-      const matches = company.interests.filter((interest) =>
-        terms.some(
-          (term) =>
-            interest === term ||
-            interest.includes(term) ||
-            term.includes(interest),
-        ),
+      const matches = (company.interests || []).filter((interest) =>
+        terms.some((term) => interest === term),
       );
       const score = terms.length
         ? Math.min(96, 46 + matches.length * 16 + (profile.education ? 2 : 0))
