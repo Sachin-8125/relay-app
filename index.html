@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <meta
+      name="description"
+      content="A thoughtful way to find Indian startups where your experience can make a difference."
+    />
+    <title>Relay — Find your next team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Relay home"
+          ><span class="brand-mark">r</span><span>relay</span></a
+        >
+        <div class="workspace-label">YOUR SEARCH</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="discover">
+            <span class="nav-icon">⌕</span> Discover
+            <span class="nav-count" id="match-count">05</span>
+          </button>
+          <button class="nav-item" data-view="outreach">
+            <span class="nav-icon">↗</span> Outreach
+            <span class="nav-count" id="outreach-count">00</span>
+          </button>
+          <button class="nav-item" data-view="profile">
+            <span class="nav-icon">◎</span> Your background
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-lock">⌑</div>
+          <p>
+            Your profile stays on this device. Relay never emails anyone for
+            you.
+          </p>
+          <a href="./methodology.md">How this works <span>↗</span></a>
+        </div>
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div class="crumb">
+            Workspace <span>/</span> <strong id="crumb-view">Discover</strong>
+          </div>
+          <button class="avatar" id="avatar" aria-label="Profile">A</button>
+        </header>
+        <section class="view active" id="view-discover">
+          <div class="page-heading">
+            <div>
+              <p class="welcome" id="welcome-line">
+                A better first conversation starts here.
+              </p>
+              <h1>Find your next team.</h1>
+              <p class="intro">
+                A short list of Indian startups where your experience could
+                matter. Every match comes with a reason.
+              </p>
+            </div>
+            <div class="dataset-note">
+              <span class="live-dot"></span> Small, sourced sample
+              <span class="note-count">5 companies</span>
+            </div>
+          </div>
+          <div class="search-layout">
+            <section class="results-column" aria-label="Startup matches">
+              <div class="results-toolbar">
+                <div>
+                  <h2>Suggested for you</h2>
+                  <p id="results-caption">
+                    Ranked by shared experience and interests
+                  </p>
+                </div>
+                <label class="sort-control"
+                  >Sort by
+                  <select id="sort-select">
+                    <option value="match">Best match</option>
+                    <option value="name">Company name</option>
+                  </select></label
+                >
+              </div>
+              <div
+                class="company-list"
+                id="company-list"
+                aria-live="polite"
+              ></div>
+              <p class="source-footnote">
+                Sample contacts are from a public exhibitor directory. Confirm
+                roles and email addresses before use.
+              </p>
+            </section>
+            <aside class="profile-card" aria-label="Your profile summary">
+              <div class="profile-card-head">
+                <div>
+                  <h2>Your signal</h2>
+                  <p>What we match on</p>
+                </div>
+                <button class="text-button" data-go="profile">Edit</button>
+              </div>
+              <div class="profile-person">
+                <div class="profile-avatar" id="profile-initial">A</div>
+                <div>
+                  <strong id="profile-name">Your profile</strong
+                  ><span id="profile-education">Add your background</span>
+                </div>
+              </div>
+              <div class="profile-divider"></div>
+              <h3>Skills & interests</h3>
+              <div class="tag-list" id="profile-tags"></div>
+              <div class="profile-tip">
+                <span class="tip-symbol">✳</span>
+                <p>
+                  Matches use only the details you choose to share here. Edit
+                  them anytime.
+                </p>
+              </div>
+              <button class="outline-button" data-go="profile">
+                Shape your profile
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="welcome">A little context goes a long way.</p>
+              <h1>Your background.</h1>
+              <p class="intro">
+                This stays in your browser. Add the details you want Relay to
+                use when ranking teams.
+              </p>
+            </div>
+          </div>
+          <form class="editor-panel" id="profile-form">
+            <div class="form-section-title">
+              <span class="section-icon">01</span>
+              <div>
+                <h2>The basics</h2>
+                <p>Give your profile a name and a little context.</p>
+              </div>
+            </div>
+            <label class="field-label"
+              >Your name<input
+                name="name"
+                autocomplete="name"
+                placeholder="e.g. Aanya Mehta"
+                maxlength="80"
+            /></label>
+            <label class="field-label"
+              >Education or current role<input
+                name="education"
+                placeholder="e.g. B.Tech Computer Science, final year"
+                maxlength="120"
+            /></label>
+            <label class="field-label"
+              >A short introduction<textarea
+                name="bio"
+                rows="3"
+                placeholder="What have you built or worked on? Keep it in your own words."
+                maxlength="500"
+              ></textarea>
+            </label>
+            <label class="field-label"
+              >Skills and interests
+              <span class="field-hint">Separate with commas</span
+              ><input
+                name="skills"
+                placeholder="e.g. React, Python, climate"
+                maxlength="300"
+            /></label>
+            <div class="form-actions">
+              <span class="save-note" id="save-note"
+                >Saved only on this device</span
+              ><button class="primary-button" type="submit">
+                Save background
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="view-outreach">
+          <div class="page-heading compact-heading">
+            <div>
+              <p class="welcome">Thoughtful outreach, on your terms.</p>
+              <h1>Your outreach.</h1>
+              <p class="intro">
+                Keep track of drafts and conversations. Nothing is sent from
+                Relay.
+              </p>
+            </div>
+          </div>
+          <div id="outreach-list" class="outreach-list"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="detail-dialog" class="detail-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button>
+      </form>
+      <div id="detail-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/index.js"></script>
+  </body>
+</html>
