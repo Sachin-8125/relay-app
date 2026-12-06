@@ -11,7 +11,8 @@ export const discoverCompanies = (profile, companies) =>
   rankCompanies(profile, companies);
 export const draftFor = (profile, company) => makeDraft(profile, company);
 
-export function saveOutreach(items, company, draft, status = "Draft") {
+export function saveOutreach(items, company, draft) {
+  if (!company) return items;
   const existing = items.find((item) => item.companyId === company.id);
   const next = {
     companyId: company.id,
@@ -19,7 +20,7 @@ export function saveOutreach(items, company, draft, status = "Draft") {
     founder: company.founder,
     email: company.email,
     draft,
-    status,
+    status: existing?.status || "Draft",
     updatedAt: new Date().toISOString(),
   };
   return existing
