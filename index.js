@@ -10,7 +10,6 @@ import { store } from "./adapters/local-store.js";
 let profile = store.getProfile();
 let outreach = store.getOutreach();
 let ranked = [];
-let activeView = "discover";
 let toastTimer;
 const el = (id) => document.getElementById(id);
 const escapeHtml = (value = "") =>
@@ -57,7 +56,7 @@ function renderCompanies() {
   if (selected === "name")
     ranked = [...ranked].sort((a, b) => a.name.localeCompare(b.name));
   el("match-count").textContent = String(ranked.length).padStart(2, "0");
-  el("results-caption").textContent = profile.skills.length
+  el("results-caption").textContent = profile.skills.length || profile.bio
     ? "Ranked by shared experience and interests"
     : "Add skills to make these suggestions more personal";
   el("company-list").innerHTML = ranked
@@ -83,9 +82,14 @@ function renderOutreach() {
   el("outreach-list").innerHTML = outreach
     .map(
       (item) =>
-        `<article class="outreach-item"><div><h3>${escapeHtml(item.companyName)}</h3><p>${escapeHtml(item.founder)} <span aria-hidden="true">·</span> Updated ${new Date(item.updatedAt).toLocaleDateString()}</p></div><select aria-label="Status for ${escapeHtml(item.companyName)}" data-status="${escapeHtml(item.companyId)}"><option ${item.status === "Draft" ? "selected" : ""}>Draft</option><option ${item.status === "Ready to send" ? "selected" : ""}>Ready to send</option><option ${item.status === "Contacted" ? "selected" : ""}>Contacted</option><option ${item.status === "Replied" ? "selected" : ""}>Replied</option><option ${item.status === "Closed" ? "selected" : ""}>Closed</option></select><div class="outreach-actions"><button class="small-button" data-edit="${escapeHtml(item.companyId)}">Edit draft</button><button class="small-button" data-copy="${escapeHtml(item.companyId)}">Copy draft</button></div></article>`,
+        `<article class="outreach-item"><div><h3>${escapeHtml(item.companyName)}</h3><p>${escapeHtml(item.founder)} <span aria-hidden="true">·</span> Updated ${escapeHtml(formatDate(item.updatedAt))}</p></div><select aria-label="Status for ${escapeHtml(item.companyName)}" data-status="${escapeHtml(item.companyId)}"><option ${item.status === "Draft" ? "selected" : ""}>Draft</option><option ${item.status === "Ready to send" ? "selected" : ""}>Ready to send</option><option ${item.status === "Contacted" ? "selected" : ""}>Contacted</option><option ${item.status === "Replied" ? "selected" : ""}>Replied</option><option ${item.status === "Closed" ? "selected" : ""}>Closed</option></select><div class="outreach-actions"><button class="small-button" data-edit="${escapeHtml(item.companyId)}">Edit draft</button><button class="small-button" data-copy="${escapeHtml(item.companyId)}">Copy draft</button></div></article>`,
     )
     .join("");
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "date unavailable" : date.toLocaleDateString();
 }
 
 function showToast(message) {
@@ -97,8 +101,10 @@ function showToast(message) {
 }
 
 function showDetail(companyId) {
-  const item = ranked.find((company) => company.id === companyId) || {
-    ...companyById(companyId),
+  const company = companyById(companyId);
+  if (!company) return;
+  const item = ranked.find((candidate) => candidate.id === companyId) || {
+    ...company,
     matches: [],
     score: 0,
     reasons: [],
@@ -118,7 +124,7 @@ function showExistingDraft(companyId) {
 }
 
 function setView(view) {
-  activeView = view;
+  if (!["discover", "profile", "outreach"].includes(view)) return;
   document
     .querySelectorAll(".view")
     .forEach((node) =>
@@ -141,6 +147,7 @@ function setView(view) {
 
 function persistDraft(companyId) {
   const company = companyById(companyId);
+  if (!company) return;
   outreach = saveOutreach(outreach, company, el("draft-text").value);
   store.saveOutreach(outreach);
   renderOutreach();
